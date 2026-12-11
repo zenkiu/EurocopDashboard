@@ -120,6 +120,11 @@
                         <span data-i18n="btn_videos_kpis">VideoTutoriales KPIs</span>
                     </a>
 
+                    <button onclick="FncOrganigrama.open()" class="btn-manual-pill">
+                        <i class="fa-solid fa-sitemap"></i>
+                        <span data-i18n="btn_organigrama">Organigrama policial</span>
+                    </button>
+
                     <a href="./EurocopMemorias/EurocopMemorias.zip" download class="btn-manual-pill" style="text-decoration: none;">
                         <i class="fa-solid fa-file-zipper"></i>
                         <span data-i18n="btn_memorias">Memorias</span>
@@ -982,6 +987,7 @@
             'FncFunciones/FncKPI.js',
             'FncFunciones/FncTablaHechos.js',
             'FncFunciones/FncGestionTablaHechos.js',
+            'FncFunciones/FncOrganigrama.js',
             'script.js'
         ];
         modules.forEach(function(m) { document.write('<script src="' + m + '?v=' + v + '"><\/script>'); });
