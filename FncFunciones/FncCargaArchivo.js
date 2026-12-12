@@ -115,6 +115,7 @@ function processFile(file) {
                 }
 
                 let data;
+                let wb = null;
 
                 if (isCSV) {
                     // ── CSV: PapaParse con detección automática de separador ──
@@ -153,9 +154,16 @@ function processFile(file) {
                 } else {
                     // ── Excel: XLSX ──────────────────────────────────────────
                     const dataArr = new Uint8Array(e.target.result);
-                    const wb = XLSX.read(dataArr, { type: 'array', cellDates: true });
+                    wb = XLSX.read(dataArr, { type: 'array', cellDates: true });
                     const firstSheet = wb.SheetNames[0];
                     data = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: '' });
+                }
+
+                // Organigrama policial (07-Organigrama): módulo propio, sin filtros de fecha ni mapeo
+                if (typeof FncOrganigrama !== 'undefined' && data.length && FncOrganigrama.esArchivo(nombreArchivoSubido)) {
+                    if (loader) loader.classList.remove('active');
+                    FncOrganigrama.cargar(data, wb);
+                    return;
                 }
 
                 // --- [ PASO 0: VERIFICAR QUE HAY DATOS ] ---
