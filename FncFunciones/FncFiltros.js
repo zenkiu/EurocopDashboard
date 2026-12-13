@@ -12,7 +12,10 @@ function setupFilters() {
     // Protección contra datos vacíos
     if (!finalData || finalData.length === 0) return;
 
-    const years = [...new Set(finalData.map(d => d.year))].sort((a, b) => b - a);
+    const years = [...new Set(finalData.map(d => d.year))]
+        .map(Number)
+        .filter(Number.isFinite)
+        .sort((a, b) => b - a);
     const cats  = [...new Set(finalData.map(d => d.cat))].sort();
 
     renderCheckboxes('items-year',     years,         years[0]);

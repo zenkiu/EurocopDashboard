@@ -166,6 +166,13 @@ function processFile(file) {
                     return;
                 }
 
+                // Totales PRT-INC (99-TotalesGenerales): módulo propio con su gráfico
+                if (typeof FncTotalesGenerales !== 'undefined' && data.length && FncTotalesGenerales.esArchivo(nombreArchivoSubido)) {
+                    if (loader) loader.classList.remove('active');
+                    FncTotalesGenerales.cargar(data);
+                    return;
+                }
+
                 // --- [ PASO 0: VERIFICAR QUE HAY DATOS ] ---
                 if (data.length === 0) {
                     if (loader) loader.classList.remove('active');
