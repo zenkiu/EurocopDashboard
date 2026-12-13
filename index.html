@@ -16,7 +16,7 @@
     <link href="vendor/maplibre-gl/maplibre-gl.css" rel="stylesheet" />
     
     <!-- CONTROL DE VERSIONES Y CARGA CSS -->
-    <script src="version.js"></script>
+    <script src="version.js?v=3.10.33"></script>
     <script>
         document.write('<link rel="stylesheet" href="style.css?v=' + EUROCOP_VERSION + '">');
     </script>
@@ -984,6 +984,8 @@
             'FncFunciones/FncGestionTablaHechos.js',
             'FncFunciones/FncOrganigrama.js',
             'FncFunciones/FncOrganigramaTexto.js',
+            'FncFunciones/FncTotalesGenerales.js',
+            'FncFunciones/FncTotalesInforme.js',
             'script.js'
         ];
         modules.forEach(function(m) { document.write('<script src="' + m + '?v=' + v + '"><\/script>'); });
